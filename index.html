@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>包裝 3D 拆裝</title>
+<style>
+:root{--ink:#241A14;--ink-2:#5B524B;--crease:#009945;--board:#E8E7E3;--sheet:#F7F6F3;--line:#D2CFC8;--err:#B3261E;
+  --num:Bahnschrift,"DIN Alternate","DIN Next","Arial Narrow",sans-serif;
+  --zh:"Microsoft JhengHei","PingFang TC","Noto Sans TC","Heiti TC",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--board);color:var(--ink);font-family:var(--zh);font-size:16px;line-height:1.75}
+main{max-width:560px;padding:48px 24px}
+[hidden]{display:none!important}
+h1{margin:0 0 24px;font-size:22px;font-weight:900;line-height:1.4}
+label{display:block;font-size:15px;margin-bottom:6px}
+.row{display:flex;gap:8px;max-width:400px}
+input{flex:1;min-width:0;font:inherit;font-size:18px;padding:9px 12px;border:1px solid #9C968E;border-radius:4px;background:var(--sheet);color:var(--ink)}
+button{font:inherit;color:inherit;cursor:pointer}
+.go{padding:9px 20px;border:1px solid var(--ink);border-radius:4px;background:var(--ink);color:#fff}
+.go:disabled{background:#8E8780;border-color:#8E8780;cursor:default}
+:focus-visible{outline:2px solid var(--crease);outline-offset:2px}
+.msg{min-height:1.75em;margin:10px 0 0;font-size:15px;color:var(--err)}
+.msg.wait{color:var(--ink-2)}
+ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+li button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:14px 4px}
+li button:hover{background:#EFEDE8}
+li b{display:block;font-size:18px;font-weight:700;line-height:1.5}
+li span{font-family:var(--num);font-size:15px;color:var(--ink-2)}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:var(--board)}
+</style>
+</head>
+<body>
+<main id="login">
+  <h1>包裝 3D 拆裝</h1>
+  <form id="f">
+    <label for="pw">密碼</label>
+    <div class="row"><input id="pw" type="password" autocomplete="current-password" required autofocus><button class="go" id="go">打開</button></div>
+    <p class="msg" id="msg" role="alert"></p>
+  </form>
+</main>
+<main id="list" hidden>
+  <h1>包裝 3D 拆裝</h1>
+  <ul id="boxes"></ul>
+  <p class="msg" id="msg2" role="alert"></p>
+</main>
+<iframe id="view" title="3D 拆裝" hidden></iframe>
+<script id="d" type="application/json">{"s":"KXjHKpJyPQdP4u5ktRZNUQ==","n":1000000,"m":"XXXB7ZRFtR0lbZKRH40kiRABp7ByPdV0y5l1SQbp8wQE0RJa9DC6RyX6nhf4jaE+9JeYRaKFrqyFce65410qP342nrrZoe8nP7KjKJ1adwSWAbwPDM4WsosauEYstRrgf5LWBs9v/V/z9yBG7Heu6/QjEbUp6O7TlNxa/LBV8GpdogvMJstf/HwXh8zlg14BJWps1eLggT0Ews+n7tSZRSZHfwoXxzy3CTd9KuIY6STKaA4StS7CWgFTCmAcs5hSNQqkx0BCwRACug3t6i5gxVdbE55CV2ZGVEqZYwrkBuWCuPELdXEie3ptI0IiRkgTT0TJtw/vf3Wd/2F+c5n/L0UuieFBg7isYo18wjjcwOjqGnzcqLTmRteJKM8NkDa/8azUp8KTYRdti3yiH3CfO0KFQFhpvNGdpzEAuExvemjseWDEJ361mNFroXtQqmfusFKvVnOCuh0xM5yd1XIn6aZau9/AsPjw1588veJNds3/JC3nHLoeoUEdGu5z2TZN2xdopZPSmXxiFsXdrg28GQCi5ZoiPtXNoSkmTGxrbg7NzOwaiMGR34XM1624jnIkpDIQtTFG+uwZIIFYCh4YGrCMRPgsurcHWvuMRzLQu2yoYanTZlZFQxcaO3QpwncwkoNvE+MURtJn3/vLbvypA6kwTsvTNARMBdoHziXjM2s3bqXeuSVpYFwccnFYvCbAHBhRHavWf+tChVoKfpLe3ZbnsYK5JyRUDMJVW95qH8R+jD3H6Llqwwv2cMv68t/rHmoDFFvtFQgTNd8nIKwzaPDjk8zdKJBPwZn1P/80ipyH00eh5Y2CoKyZ40uLE4McfuJGvqgg6Vr8RQjZlH6AfKFS3xAyJDwMC6GIJygV//y3R/tiO6IlqvtqAKnxCUyG3oRKn5YDpovQZxM="}</script>
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var D = JSON.parse($("d").textContent), key = null, boxes = [], cache = {}, url = null;
+var b64 = function(s){ var t = atob(s), u = new Uint8Array(t.length); for (var i = 0; i < t.length; i++) u[i] = t.charCodeAt(i); return u; };
+var open = function(buf){ var u = new Uint8Array(buf); return crypto.subtle.decrypt({name: "AES-GCM", iv: u.subarray(0, 12)}, key, u.subarray(12)); };
+if (!window.crypto || !crypto.subtle){ $("msg").textContent = "這個瀏覽器解不開，請用 Chrome 或 Safari 開這個網址。"; $("go").disabled = true; return; }
+
+$("f").addEventListener("submit", function(e){
+  e.preventDefault();
+  $("go").disabled = true; $("msg").className = "msg wait"; $("msg").textContent = "解開中…";
+  crypto.subtle.importKey("raw", new TextEncoder().encode($("pw").value.normalize("NFC")), "PBKDF2", false, ["deriveKey"])
+    .then(function(k){ return crypto.subtle.deriveKey({name: "PBKDF2", salt: b64(D.s), iterations: D.n, hash: "SHA-256"}, k, {name: "AES-GCM", length: 256}, false, ["decrypt"]); })
+    .then(function(k){ key = k; return open(b64(D.m)); })
+    .then(function(buf){ boxes = JSON.parse(new TextDecoder().decode(buf)); fill(); route(); })
+    .catch(function(){ key = null; $("go").disabled = false; $("msg").className = "msg"; $("msg").textContent = "密碼不對，請再輸入一次。"; $("pw").select(); });
+});
+
+function fill(){
+  $("login").hidden = true;
+  boxes.forEach(function(b){
+    var li = document.createElement("li"), bt = document.createElement("button"), t = document.createElement("b"), s = document.createElement("span");
+    bt.type = "button"; t.textContent = b.title; s.textContent = b.info;
+    bt.append(t, s); bt.addEventListener("click", function(){ location.hash = b.id; });
+    li.append(bt); $("boxes").append(li);
+  });
+}
+function route(){
+  if (!key) return;
+  var id = decodeURIComponent(location.hash.slice(1)), b = boxes.filter(function(x){ return x.id === id; })[0];
+  if (!b){ $("view").hidden = true; $("list").hidden = false; document.title = "包裝 3D 拆裝"; return; }
+  $("msg2").className = "msg wait"; $("msg2").textContent = "載入中…";
+  (cache[b.id] ? Promise.resolve(cache[b.id]) :
+    fetch("b/" + b.file).then(function(r){ if (!r.ok) throw 0; return r.arrayBuffer(); }).then(open).then(function(buf){ return cache[b.id] = buf; }))
+    .then(function(buf){
+      if (url) URL.revokeObjectURL(url);
+      url = URL.createObjectURL(new Blob([buf], {type: "text/html"}));
+      $("view").src = url; $("view").hidden = false; $("list").hidden = true; $("msg2").textContent = "";
+      document.title = b.title + " 3D 拆裝";
+    })
+    .catch(function(){ $("msg2").className = "msg"; $("msg2").textContent = "這一盒載入失敗，請重新整理再試。"; });
+}
+addEventListener("hashchange", route);
+addEventListener("message", function(e){ if (e.data === "pkg3d-list") location.hash = ""; });
+})();
+</script>
+</body>
+</html>
