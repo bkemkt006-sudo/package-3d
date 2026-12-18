@@ -29,7 +29,7 @@ li button{display:block;width:100%;text-align:left;border:0;border-bottom:1px so
 li button:hover{background:#EFEDE8}
 li b{display:block;font-size:18px;font-weight:700;line-height:1.5}
 li span{font-family:var(--num);font-size:15px;color:var(--ink-2)}
-iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:var(--board)}
+iframe{position:fixed;top:0;left:0;width:100%;height:100%;border:0;background:var(--board)}
 </style>
 </head>
 <body>
@@ -37,7 +37,7 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:var(--b
   <h1>包裝 3D 拆裝</h1>
   <form id="f">
     <label for="pw">密碼</label>
-    <div class="row"><input id="pw" type="password" autocomplete="current-password" required autofocus><button class="go" id="go">打開</button></div>
+    <div class="row"><input id="pw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required><button class="go" id="go">打開</button></div>
     <p class="msg" id="msg" role="alert"></p>
   </form>
 </main>
@@ -47,7 +47,7 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:var(--b
   <p class="msg" id="msg2" role="alert"></p>
 </main>
 <iframe id="view" title="3D 拆裝" hidden></iframe>
-<script id="d" type="application/json">{"s":"KXjHKpJyPQdP4u5ktRZNUQ==","n":1000000,"m":"XXXB7ZRFtR0lbZKRH40kiRABp7ByPdV0y5l1SQbp8wQE0RJa9DC6RyX6nhf4jaE+9JeYRaKFrqyFce65410qP342nrrZoe8nP7KjKJ1adwSWAbwPDM4WsosauEYstRrgf5LWBs9v/V/z9yBG7Heu6/QjEbUp6O7TlNxa/LBV8GpdogvMJstf/HwXh8zlg14BJWps1eLggT0Ews+n7tSZRSZHfwoXxzy3CTd9KuIY6STKaA4StS7CWgFTCmAcs5hSNQqkx0BCwRACug3t6i5gxVdbE55CV2ZGVEqZYwrkBuWCuPELdXEie3ptI0IiRkgTT0TJtw/vf3Wd/2F+c5n/L0UuieFBg7isYo18wjjcwOjqGnzcqLTmRteJKM8NkDa/8azUp8KTYRdti3yiH3CfO0KFQFhpvNGdpzEAuExvemjseWDEJ361mNFroXtQqmfusFKvVnOCuh0xM5yd1XIn6aZau9/AsPjw1588veJNds3/JC3nHLoeoUEdGu5z2TZN2xdopZPSmXxiFsXdrg28GQCi5ZoiPtXNoSkmTGxrbg7NzOwaiMGR34XM1624jnIkpDIQtTFG+uwZIIFYCh4YGrCMRPgsurcHWvuMRzLQu2yoYanTZlZFQxcaO3QpwncwkoNvE+MURtJn3/vLbvypA6kwTsvTNARMBdoHziXjM2s3bqXeuSVpYFwccnFYvCbAHBhRHavWf+tChVoKfpLe3ZbnsYK5JyRUDMJVW95qH8R+jD3H6Llqwwv2cMv68t/rHmoDFFvtFQgTNd8nIKwzaPDjk8zdKJBPwZn1P/80ipyH00eh5Y2CoKyZ40uLE4McfuJGvqgg6Vr8RQjZlH6AfKFS3xAyJDwMC6GIJygV//y3R/tiO6IlqvtqAKnxCUyG3oRKn5YDpovQZxM="}</script>
+<script id="d" type="application/json">{"s":"zXdED10N+HOdjYNSZ67PBg==","n":1000000,"m":"Z19Oe6R3oKbC0QjbNydJDt970DbPRvnFpC6EJAXH0nWMderJprPc1e9yAslX9gebXPFLRWq1UPd7ONCdk5sKJPSDreLElgeXe3LglICgaGwO6z4mopRU+WclmuTd724Lw0PINLqdw5DZyYgA6f/qP15jJfCfSbrrbkM/7YCmKjnN4E2iQ6QjTc8XMb6Zb6mlPWlj5e3Nqryb4tPywS89JlGP6liDov51ZKGe+mADmGxtf8LgYiaNOftazJi0kZf2g0/KtPxRU/XZdk8lKVkyqDOD2LdD2eqNWMCzx6Ef9XjATwocUHt+pM0FQREVUrVCf3coj4CJc5ogFdA2Fgl/g9BbUJzhJNfhzfgjuJ3lsXiGNwPcpEJn89fLhjvsFr1yjR5OOglVx9IuX3KuKFrGckNtHzPX6uZawHNrngtnyPXtiz/9rhI/CpUy+P8s/lYKuymjsExKqsVbTc9j6JGuY+EgCAPqGxrYIbKyG2yTmz3e/cf8uYcz4QfMANBTe270l16lVmmXymMhgvONHaVYTIgu0gUsvgIM2cJiH4fl/jSXgecNbptWDY08xurGqS0j3gqHuoBSZwQgmqgTcE2+zeqg/zywwGpbwy1wSjtRH4LoA143YLNir2UQy3DvwTJmJHhaP9A4dB/hqYVjOCeDFhekZIXVLPI8g9fYO3NqNhcC2UejV97rDzjY6JJa6XbmKGHHRO17NjayYPxLX2d8PcuX7YgfHyzRgT+or6+dhRCkAldRdLZd+8hmnEKfCXD9o7wNsOteDOYLT+t2LTmFUMqWUUI+y6RoMVL71FkGvUPIg0N5dUCVLhtmYkGUb7B1K/CZjkozwJqOw8jXoR5heBnL1eFGDttoc+gGMj7T0DUCEGcjjquAztvAAPB0tHlZ05EnHXWvo/BTIbg="}</script>
 <script>
 (function(){
 "use strict";
@@ -60,7 +60,7 @@ if (!window.crypto || !crypto.subtle){ $("msg").textContent = "這個瀏覽器�
 $("f").addEventListener("submit", function(e){
   e.preventDefault();
   $("go").disabled = true; $("msg").className = "msg wait"; $("msg").textContent = "解開中…";
-  crypto.subtle.importKey("raw", new TextEncoder().encode($("pw").value.normalize("NFC")), "PBKDF2", false, ["deriveKey"])
+  crypto.subtle.importKey("raw", new TextEncoder().encode($("pw").value.normalize("NFKC").replace(/s+/g, "")), "PBKDF2", false, ["deriveKey"])
     .then(function(k){ return crypto.subtle.deriveKey({name: "PBKDF2", salt: b64(D.s), iterations: D.n, hash: "SHA-256"}, k, {name: "AES-GCM", length: 256}, false, ["decrypt"]); })
     .then(function(k){ key = k; return open(b64(D.m)); })
     .then(function(buf){ boxes = JSON.parse(new TextDecoder().decode(buf)); fill(); route(); })
